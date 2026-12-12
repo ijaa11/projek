@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskKu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader">
+    <div class="loader-bubbles">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="loader-logo">
+      <span>T</span><span>a</span><span>s</span><span>k</span><span>K</span><span>u</span>
+    </div>
+
+    <div class="loader-card">
+      <div class="task-row">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+        <div class="lines"><i></i><i></i></div>
+      </div>
+      <div class="task-row">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+        <div class="lines"><i></i><i></i></div>
+      </div>
+      <div class="task-row">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+        <div class="lines"><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="loader-progress">
+      <div class="loader-bar"><i></i></div>
+      <span class="loader-percent"></span>
+    </div>
+
+    <p class="loader-text">Menyiapkan tugasmu...</p>
+  </div>
+
+  <!--LOGO -->
+  <a class="logo" href="#dashboard">TaskKu</a>
+
+  <!--TOP BAR (search) -->
+  <header class="topbar">
+    <label class="search">
+      <span aria-hidden="true"></span>
+      <input type="search" id="search" placeholder="search task" aria-label="Search task">
+    </label>
+  </header>
+
+  <!--side-->
+  <nav class="sidebar" aria-label="Menu utama">
+    <ul>
+      <li><a class="nav-dashboard" href="#dashboard">&#127968; Dashboard</a></li>
+      <li><a class="nav-my-tasks" href="#my-tasks">&#128203; My Tasks</a></li>
+      <li><a class="nav-add-task" href="#add-task">&#10133; Add Task</a></li>
+      <li><a class="nav-completed" href="#completed">&#9989; Completed Tasks</a></li>
+      <li><a class="nav-profile" href="#profile">&#128100; Profile</a></li>
+    </ul>
+  </nav>
+
+  <!--KONTEN UTAMA-->
+  <main class="main">
+
+    <!--DASHBOARD-->
+    <section class="page" id="dashboard">
+      <h1 class="page-title">Dashboard</h1>
+      <div class="grid" id="dash-grid"></div>
+    </section>
+
+    <!--MY TASKS-->
+    <section class="page" id="my-tasks">
+      <h1 class="page-title">My Tasks</h1>
+
+      <input type="radio" name="filter" id="f-all" checked>
+      <input type="radio" name="filter" id="f-today">
+      <input type="radio" name="filter" id="f-upcoming">
+      <div class="filters">
+        <label for="f-all">all</label>
+        <label for="f-today">today</label>
+        <label for="f-upcoming">upcoming</label>
+      </div>
+
+      <div class="grid" id="my-grid"></div>
+    </section>
+
+    <!--ADD TASK-->
+    <section class="page" id="add-task">
+      <h1 class="page-title" id="form-title">+Add Task</h1>
+
+      <div class="add-layout">
+        <!-- Preview kartu berubah saat kamu mengetik-->
+        <article class="card preview">
+          <div class="card-top">
+            <span class="check on" aria-hidden="true"></span>
+            <div>
+              <h3 id="pv-name">Nama tugas</h3>
+              <small>Preview</small>
+            </div>
+          </div>
+          <p class="desc" id="pv-desc">Deskripsi tugas</p>
+          <p class="deadline" id="pv-deadline">Deadline: -</p>
+          <div class="bar" id="pv-bar" style="--p:0%"><i></i><b id="pv-bar-text">0%</b></div>
+          <div class="tags">
+          <span class="chip chip-blue" id="pv-cat">Category: -</span>
+          <span class="chip priority-medium" id="pv-pri">Priority: Medium</span>
+          </div>
+        </article>
+
+        <!-- Form -->
+        <form class="form-card" id="task-form" autocomplete="off">
+          <div class="card-top">
+            <span class="check on" aria-hidden="true"></span>
+            <div>
+              <h3 id="form-heading">New Task</h3>
+            </div>
+          </div>
+
+          <label for="task-name">Task Name</label>
+          <input type="text" id="task-name" placeholder="Contoh: Pemrogaman Dasar" required maxlength="60">
+
+          <label for="task-desc">Description</label>
+          <textarea id="task-desc" rows="3" placeholder="Contoh: Membuat program python" maxlength="160"></textarea>
+
+          <label for="task-category">Category</label>
+          <input type="text" id="task-category" placeholder="Contoh: programing" maxlength="30">
+
+          <label for="task-deadline">Deadline</label>
+          <input type="date" id="task-deadline" required>
+
+          <label for="task-progress">Progress: <span id="progress-val">0</span>%</label>
+          <input type="range" id="task-progress" min="0" max="100" value="0">
+
+          <label for="task-priority">Priority</label>
+          <select id="task-priority">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+
+          <div class="form-btns">
+            <button type="submit" class="btn btn-save" id="btn-save">Save Changes</button>
+            <button type="reset" class="btn btn-undo">Undo</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!--COMPLETED TASKS-->
+    <section class="page" id="completed">
+      <h1 class="page-title">Completed Tasks</h1>
+      <div class="grid" id="done-grid"></div>
+    </section>
+
+    <!--PROFILE-->
+    <section class="page" id="profile">
+      <h1 class="page-title">Profile</h1>
+
+      <div class="profile-card">
+        <div class="profile-head">
+          <img class="avatar" src="fahri.png" alt="Foto profil">
+          <div>
+            <h2>Mamat Kopling</h2>
+            <p>NIM: 213546465709</p>
+          </div>
+        </div>
+
+        <div class="profile-body">
+          <div class="info-box">
+            <p>Prodi: Teknik Informatika</p>
+            <p>Semester: 3</p>
+            <p>Email: Mamat@Unesa.1.way.didepan</p>
+            <p>saya putra putri indonesia , berbangsa saty</p>
+            <p>tanah air indonesia </p>
+          </div>
+
+          <div class="stat-col">
+            <div class="stat-box">
+              <span>Jumlah Tugas yang Diselesaikan :</span>
+              <strong id="stat-done">0</strong>
+            </div>
+            <div class="stat-box">
+              <span>Jumlah Tugas yang Sedang Dikerjakan :</span>
+              <strong id="stat-active">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="jawa.js"></script>
+</body>
+</html>
